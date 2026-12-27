@@ -25,7 +25,6 @@ TEXTS = {
         city_races="Arcade driving mini-games in toy-like cities.",
         generator="The Unity tool that builds the cities of City Races. It is open source.",
         fat_hero="A platformer where you turn into your own enemies.",
-        site="Website",
         trailer="Trailer",
         soon="Coming soon",
         games="See the games",
@@ -42,7 +41,6 @@ TEXTS = {
         city_races="Minijuegos arcade de conducción en ciudades de juguete.",
         generator="La herramienta de Unity que construye las ciudades de City Races. Es de código abierto.",
         fat_hero="Un juego de plataformas en el que te transformas en tus propios enemigos.",
-        site="Web del juego",
         trailer="Tráiler",
         soon="Próximamente",
         games="Ver los juegos",
@@ -59,7 +57,6 @@ TEXTS = {
         city_races="Des mini-jeux de conduite arcade dans des villes miniatures.",
         generator="L'outil Unity qui construit les villes de City Races. Il est open source.",
         fat_hero="Un jeu de plateformes où vous vous transformez en vos propres ennemis.",
-        site="Site du jeu",
         trailer="Bande-annonce",
         soon="Bientôt",
         games="Voir les jeux",
@@ -76,7 +73,6 @@ TEXTS = {
         city_races="Arcade-Fahrspiele in Spielzeugstädten.",
         generator="Das Unity-Werkzeug, das die Städte von City Races baut. Es ist Open Source.",
         fat_hero="Ein Jump ’n’ Run, in dem du dich in deine eigenen Gegner verwandelst.",
-        site="Website",
         trailer="Trailer",
         soon="Demnächst",
         games="Zu den Spielen",
@@ -93,7 +89,6 @@ TEXTS = {
         city_races="Minigiochi arcade di guida in città giocattolo.",
         generator="Lo strumento per Unity che costruisce le città di City Races. È open source.",
         fat_hero="Un platform in cui ti trasformi nei tuoi stessi nemici.",
-        site="Sito del gioco",
         trailer="Trailer",
         soon="Prossimamente",
         games="Vedi i giochi",
@@ -116,14 +111,15 @@ ICONS = {
 
 ARROW = '<svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h1v1h1v-1h1v-1h1v-1h2v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z"/></svg>'
 NEW_TAB = 'target="_blank" rel="noopener"'
+SAME_TAB = 'target="_self"'  # Only for our own pages, whose studio logo leads back here.
 
 
 def icon(name):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>'
 
 
-def button(url, label, icon_name=None):
-    return f'<a class="button" href="{url}" {NEW_TAB}>{icon(icon_name) if icon_name else ""}{label}</a>'
+def button(url, label, icon_name=None, target=NEW_TAB):
+    return f'<a class="button" href="{url}" {target}>{icon(icon_name) if icon_name else ""}{label}</a>'
 
 
 def social(url, name):
@@ -208,7 +204,7 @@ def build(lang):
 <h2><img src="{root}assets/cityraces-logo.webp" width="800" height="322" alt="City Races"></h2>
 <p class="year">2027</p>
 <p class="pitch">{t["city_races"]}</p>
-<p class="links">{button(f"{CITY_RACES_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(city_races_site, t["site"])}</p>
+<p class="links">{button(f"{CITY_RACES_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(city_races_site, "+INFO", target=SAME_TAB)}</p>
 <div class="soon"><p>{t["soon"]}</p><ul>{soon}</ul></div>
 </div>
 {down("city-generator", "City Generator")}
