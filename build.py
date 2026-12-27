@@ -1,4 +1,5 @@
 """Builds the static pages: python build.py"""
+import hashlib
 import html
 from pathlib import Path
 
@@ -134,6 +135,12 @@ def down(target, label):
     return f'<a class="down" href="#{target}" aria-label="{label}">{ARROW}</a>'
 
 
+def versioned(name):
+    """A style or script with a mark of its content, so that browsers never mix a new page with an old cached copy."""
+    content = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+    return f"{name}?v={hashlib.sha256(content).hexdigest()[:8]}"
+
+
 def page_url(lang):
     return BASE_URL + ("" if lang == "en" else f"{lang}/")
 
@@ -176,7 +183,7 @@ def build(lang):
 <meta property="og:image" content="{BASE_URL}assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{root}assets/icon.png">
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}{versioned("style.css")}">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -233,7 +240,7 @@ def build(lang):
 <small>© 2026 Histeria Gamedev. {t["marks"]}</small>
 </footer>
 <button class="motion" type="button" data-pause="{t["pause"]}" data-play="{t["play"]}" aria-label="{t["pause"]}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="when-playing" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="when-paused" d="M7 4l13 8-13 8z"/></svg></button>
-<script src="{root}scroll.js" defer></script>
+<script src="{root}{versioned("scroll.js")}" defer></script>
 </body>
 </html>
 """
