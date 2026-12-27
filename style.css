@@ -1,0 +1,142 @@
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-SemiBold.ttf"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Archivo Expanded"; src: url("fonts/ArchivoExpanded-Black.ttf"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bungee"; src: url("fonts/Bungee-Regular.ttf"); font-weight: 400; font-display: swap; }
+
+:root {
+  --sky: #1478e4;
+  --amber: #ffb000;
+  --rust: #8a4b00;
+  --ink: #0a1020;
+  --white: #ffffff;
+  --gutter: clamp(1.25rem, 6vw, 6.5rem);
+  --bar: 4rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--sky); }
+body { color: var(--white); font: 600 1.4rem/1.3 "Barlow Condensed", "Arial Narrow", sans-serif; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid var(--white); outline-offset: 4px; }
+
+/* The stage stays still behind the page. scroll.js fades and zooms its scenes as each game arrives. */
+.stage { position: fixed; inset: 0; height: 100lvh; overflow: hidden; z-index: -1; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.scene video, .scene img { width: 100%; height: 100%; object-fit: cover; }
+.scene[data-for="top"] video { object-position: 50% 25%; }
+.js .scene:not(:first-child) { opacity: 0; visibility: hidden; }
+.scene:not(:first-child)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(10 16 32 / 0.88), rgb(10 16 32 / 0.55) 34%, transparent 66%); }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 2; height: var(--bar); padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; transition: background 0.3s; }
+.bar.solid { background: var(--ink); }
+.home { transition: opacity 0.3s, transform 0.3s; }
+.js .bar:not(.solid) .home { opacity: 0; transform: translateY(-0.75rem); visibility: hidden; }
+.home img { width: auto; height: 2.4rem; image-rendering: pixelated; }
+.bar nav { display: flex; margin-left: auto; margin-right: -0.6rem; }
+.bar nav a { min-width: 2.75rem; padding: 0.55rem 0.5rem; text-align: center; font-size: 1.25rem; line-height: 1.3; text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 3px; }
+.bar nav [aria-current] { color: var(--amber); }
+.bar:not(.solid) nav [aria-current] { color: inherit; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 3px; }
+
+.hero { position: relative; height: 100svh; min-height: 30rem; }
+.hero { display: flex; flex-direction: column; align-items: center; padding-top: max(4.5rem, 8svh); }
+.hero h1 { width: min(86vw, 56svh, 44rem); }
+.hero h1 img { width: 100%; image-rendering: pixelated; }
+.tagline { margin-top: 0.8em; padding: 0 1.25rem; font: 400 min(3.3svh, 4vw, 2.6rem)/1.15 "Bungee", "Arial Black", sans-serif; text-align: center; text-wrap: balance; }
+.down { position: absolute; left: 50%; bottom: 1.75rem; width: 4rem; margin-left: -2rem; padding: 1rem; }
+.down svg { width: 100%; fill: var(--white); filter: drop-shadow(0 3px 0 rgb(10 16 32 / 0.55)); }
+
+/* Each game opens the screen with its logo at the top left, where the arrows take to. */
+.game { position: relative; min-height: 118svh; padding: calc(var(--bar) + clamp(1.25rem, 5svh, 3.5rem)) var(--gutter) 6rem; }
+.game:last-child { min-height: 100svh; }
+.game .down { bottom: auto; top: calc(100svh - 5.5rem); }
+.content { width: min(100%, 35rem); }
+.game h2 img { width: min(100%, 23rem); }
+#city-generator h2 img { width: min(100%, 25rem); }
+#fat-hero h2 img { width: min(100%, 32rem); image-rendering: pixelated; }
+.glow { filter: drop-shadow(0 0 14px #1d8dff) drop-shadow(0 0 4px #1d8dff); }
+.year { margin-top: 1.5rem; color: var(--amber); font-size: 1.6rem; line-height: 1; }
+.pitch { margin-top: 0.6rem; font: 900 clamp(1.45rem, 1.1rem + 1.35vw, 2.3rem)/1.16 "Archivo Expanded", "Arial Black", sans-serif; letter-spacing: -0.015em; text-wrap: balance; }
+.links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.75rem; }
+.button { display: flex; align-items: center; gap: 0.65rem; min-height: 3.4rem; padding: 0.5rem 1.35rem; background: var(--white); color: var(--ink); font-size: 1.5rem; line-height: 1.1; text-decoration: none; transition: background 0.15s; }
+.button:first-child { background: var(--amber); }
+.button:hover { background: #ffd36b; }
+.button svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; margin-top: 1.4rem; font-size: 1.35rem; }
+.soon ul { display: flex; gap: 1.2rem; }
+.soon li { display: flex; align-items: center; gap: 0.45rem; }
+.soon svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+
+footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 4rem; padding: 2rem var(--gutter); background: var(--amber); color: #2b1700; }
+footer nav { display: flex; gap: 0.75rem; margin-left: -0.75rem; }
+footer nav a { padding: 0.75rem; transition: transform 0.15s; }
+footer nav a:hover { transform: translateY(-0.2rem); }
+footer nav svg { width: 2.25rem; height: 2.25rem; fill: currentColor; }
+footer small { font-size: 1.2rem; padding-right: 4rem; }
+footer :focus-visible { outline-color: #2b1700; }
+
+.motion { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 2; width: 3rem; height: 3rem; border: 0; background: var(--ink); color: var(--white); cursor: pointer; }
+.motion:hover { color: var(--amber); }
+.motion svg { width: 1.4rem; height: 1.4rem; margin: auto; fill: currentColor; }
+.motion .when-paused, .motion.paused .when-playing { display: none; }
+.motion.paused .when-paused { display: inline; }
+
+/* Without JavaScript every game keeps its own picture. */
+html:not(.js) .game { background: var(--ink) center / cover; }
+html:not(.js) #city-races { background-image: linear-gradient(to right, rgb(10 16 32 / 0.88), transparent 70%), url("assets/video-cityraces.webp"); }
+html:not(.js) #city-generator { background-image: linear-gradient(to right, rgb(10 16 32 / 0.88), transparent 70%), url("assets/city-generator.webp"); }
+html:not(.js) #fat-hero { background-image: linear-gradient(to right, rgb(10 16 32 / 0.88), transparent 70%), url("assets/video-fathero.webp"); }
+
+@media (max-width: 50rem) {
+  /* On a phone the text takes the upper part and the action goes under it, so the shade comes from above. */
+  .scene:not(:first-child) { background: var(--ink); }
+  .scene:not(:first-child) video, .scene:not(:first-child) img { position: absolute; bottom: 0; height: 60%; transform-origin: 50% 60%; }
+  .scene:not(:first-child)::after { background: linear-gradient(to bottom, var(--ink) 40%, rgb(10 16 32 / 0.72) 54%, rgb(10 16 32 / 0.2) 72%); }
+  .scene[data-for="fat-hero"] video { object-position: 82% 50%; }
+  .hero { padding-top: max(5rem, 11svh); }
+  .game h2 img, #city-generator h2 img { width: min(68%, 23rem); }
+  .bar nav a { min-width: 2.6rem; }
+}
+
+@media (max-height: 40rem) {
+  .game { padding-top: calc(var(--bar) + 1rem); }
+  .game h2 img, #city-generator h2 img { width: auto; height: 5.5rem; }
+  #fat-hero h2 img { width: auto; height: 4rem; }
+  .year { margin-top: 0.9rem; }
+  .pitch { font-size: 1.35rem; }
+  .links { margin-top: 1.1rem; }
+  .button { min-height: 3rem; }
+  .soon { margin-top: 0.9rem; }
+}
+
+@media (max-width: 50rem) and (max-height: 38rem) {
+  .game .down { display: none; }
+}
+
+@media (max-height: 32rem) {
+  :root { --bar: 3.25rem; }
+  .scene:not(:first-child)::after { background: linear-gradient(to right, rgb(10 16 32 / 0.92), rgb(10 16 32 / 0.8) 50%, transparent); }
+  .scene:not(:first-child) video, .scene:not(:first-child) img { height: 100%; }
+  .hero { min-height: 0; padding-top: 2.75rem; }
+  .hero h1 { width: 52svh; }
+  .hero .down { bottom: 0.25rem; }
+  .game .down { display: none; }
+  .game { padding-top: calc(var(--bar) + 0.6rem); padding-bottom: 1.5rem; }
+  .game h2 img, #city-generator h2 img { height: 4.25rem; }
+  #fat-hero h2 img { height: 3.25rem; }
+  .year { margin-top: 0.6rem; }
+  .pitch { font-size: 1.2rem; }
+  .links { margin-top: 0.8rem; }
+  .button { min-height: 2.75rem; }
+  .soon { margin-top: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero h1 img { animation: land 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .down svg { animation: nudge 1.8s ease-in-out infinite; }
+}
+@keyframes land { from { transform: translateY(-160%); } }
+@keyframes nudge { 50% { transform: translateY(0.4rem); } }
