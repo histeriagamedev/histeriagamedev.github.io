@@ -45,13 +45,15 @@ ul { list-style: none; }
 .hero h1 { width: min(86vw, 56svh, 44rem); }
 .hero h1 img { width: 100%; image-rendering: pixelated; }
 .tagline { margin-top: 0.8em; padding: 0 1.25rem; font: 400 min(3.3svh, 4vw, 2.6rem)/1.15 "Bungee", "Arial Black", sans-serif; text-align: center; text-wrap: balance; }
-.down { position: absolute; left: 50%; bottom: 1.75rem; width: 4rem; margin-left: -2rem; padding: 1rem; }
-.down svg { width: 100%; fill: var(--white); filter: drop-shadow(0 3px 0 rgb(10 16 32 / 0.55)); }
+.arrow { position: absolute; left: 50%; bottom: 1.75rem; width: 4rem; margin-left: -2rem; padding: 1rem; }
+.arrow svg { width: 100%; fill: var(--white); filter: drop-shadow(0 3px 0 rgb(10 16 32 / 0.55)); }
 
 /* Each game opens the screen with its logo at the top left, where the arrows take to. */
-.game { position: relative; min-height: 118svh; padding: calc(var(--bar) + clamp(1.25rem, 5svh, 3.5rem)) var(--gutter) 6rem; }
+.game { position: relative; min-height: 118svh; padding: calc(var(--bar) + clamp(2.5rem, 5svh, 3.5rem)) var(--gutter) 6rem; }
 .game:last-child { min-height: 100svh; }
-.game .down { bottom: auto; top: calc(100svh - 5.5rem); }
+.game .arrow { bottom: auto; top: calc(100svh - 5.5rem); }
+/* The way back, right under the bar: it fits between the bar and the title. */
+.game .up { top: calc(var(--bar) + 0.1rem); padding-block: 0.4rem; }
 .content { width: min(100%, 35rem); }
 .game h2 img { width: min(100%, 23rem); }
 #city-generator h2 img { width: min(100%, 25rem); }
@@ -112,7 +114,7 @@ html:not(.js) #fat-hero { background-image: linear-gradient(to right, rgb(10 16 
 }
 
 @media (max-width: 50rem) and (max-height: 38rem) {
-  .game .down { display: none; }
+  .game .arrow { display: none; }
 }
 
 @media (max-height: 32rem) {
@@ -121,8 +123,8 @@ html:not(.js) #fat-hero { background-image: linear-gradient(to right, rgb(10 16 
   .scene:not(:first-child) video, .scene:not(:first-child) img { height: 100%; }
   .hero { min-height: 0; padding-top: 2.75rem; }
   .hero h1 { width: 52svh; }
-  .hero .down { bottom: 0.25rem; }
-  .game .down { display: none; }
+  .hero .arrow { bottom: 0.25rem; }
+  .game .arrow { display: none; }
   .game { padding-top: calc(var(--bar) + 0.6rem); padding-bottom: 1.5rem; }
   .game h2 img, #city-generator h2 img { height: 4.25rem; }
   #fat-hero h2 img { height: 3.25rem; }
@@ -140,7 +142,9 @@ html:not(.js) #fat-hero { background-image: linear-gradient(to right, rgb(10 16 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .hero h1 img { animation: land 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
-  .down svg { animation: nudge 1.8s ease-in-out infinite; }
+  .arrow svg { animation: nudge 1.8s ease-in-out infinite; }
+  .up svg { animation-name: nudge-up; }
 }
 @keyframes land { from { transform: translateY(-160%); } }
 @keyframes nudge { 50% { transform: translateY(0.4rem); } }
+@keyframes nudge-up { 50% { transform: translateY(-0.4rem); } }

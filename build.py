@@ -110,6 +110,7 @@ ICONS = {
 
 
 ARROW = '<svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h2v1h1v1h1v1h1v-1h1v-1h1v-1h2v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1z"/></svg>'
+ARROW_UP = '<svg viewBox="0 0 9 7" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 7h2v-1h1v-1h1v-1h1v1h1v1h1v1h2v-2h-1v-1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v1h-1z"/></svg>'
 NEW_TAB = 'target="_blank" rel="noopener"'
 SAME_TAB = 'target="_self"'  # Only for our own pages, whose studio logo leads back here.
 
@@ -127,8 +128,13 @@ def social(url, name):
 
 
 def down(target, label):
-    """The arrow that takes to the next game."""
-    return f'<a class="down" href="#{target}" aria-label="{label}">{ARROW}</a>'
+    """The arrow that takes to the next scene."""
+    return f'<a class="arrow" href="#{target}" aria-label="{label}">{ARROW}</a>'
+
+
+def up(target, label):
+    """The arrow that takes to the previous scene."""
+    return f'<a class="arrow up" href="#{target}" aria-label="{label}">{ARROW_UP}</a>'
 
 
 def versioned(name):
@@ -207,6 +213,7 @@ def build(lang):
 <p class="links">{button(f"{CITY_RACES_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(city_races_site, "+INFO", target=SAME_TAB)}</p>
 <div class="soon"><p>{t["soon"]}</p><ul>{soon}</ul></div>
 </div>
+{up("top", "Histeria Gamedev")}
 {down("city-generator", "City Generator")}
 </section>
 <section class="game" id="city-generator">
@@ -216,6 +223,7 @@ def build(lang):
 <p class="pitch">{t["generator"]}</p>
 <p class="links">{button(GENERATOR_URL, "GitHub", "GitHub")}</p>
 </div>
+{up("city-races", "City Races")}
 {down("fat-hero", "Fat Hero Adventures")}
 </section>
 <section class="game" id="fat-hero">
@@ -225,6 +233,7 @@ def build(lang):
 <p class="pitch">{t["fat_hero"]}</p>
 <p class="links">{button(f"{FAT_HERO_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(FAT_HERO_TRAILER, t["trailer"])}</p>
 </div>
+{up("city-generator", "City Generator")}
 </section>
 </main>
 <footer>
