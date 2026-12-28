@@ -98,8 +98,11 @@ def icon(name):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[name]}"/></svg>'
 
 
-def button(url, label, icon_name):
-    return f'<a class="button" href="{url}" {NEW_TAB}>{icon(icon_name)}{label}</a>'
+def google_play(root, lang, url, alt):
+    """Google's official badge in each language, which its guidelines do not let recolour or redraw."""
+    file = f"google-play-{lang}." + ("svg" if lang == "en" else "webp")
+    return (f'<a class="badge" href="{url}" {NEW_TAB}><img src="{root}assets/{file}" '
+            f'width="239" height="71" alt="{alt}"></a>')
 
 
 def social(url, name):
@@ -132,8 +135,7 @@ def build(lang):
     titles = [escape(title) for title, _ in blocks]
     items = escape(blocks[4][1])
     store = f"{STORE_URL}&amp;hl={lang}"
-    get = button(store, escape(ui["get"]), "Google Play")
-    get_short = button(store, f'<span class="wide">{escape(ui["get"])}</span><span class="narrow">Google Play</span>', "Google Play")
+    get = google_play(root, lang, store, escape(ui["get"]))
     languages = "".join(
         f'<a href="{root}{"" if code == "en" else code + "/"}{"" if root or code != "en" else "./"}" lang="{code}" hreflang="{code}" '
         f'aria-label="{other["name"]}"{" aria-current=" + chr(34) + "page" + chr(34) if code == lang else ""}>{code.upper()}</a>'
@@ -186,7 +188,7 @@ def build(lang):
 <div class="content">
 <h1><img src="{root}assets/logo.webp" width="1000" height="403" alt="City Races"></h1>
 <p class="pitch">{tagline}</p>
-<p class="links">{get_short}<a class="button" id="trailer" href="https://youtu.be/{TRAILER_ID}" {NEW_TAB} data-video="{TRAILER_ID}">{icon("YouTube")}{escape(ui["trailer"])}</a></p>
+<p class="links">{get}<a class="button" id="trailer" href="https://youtu.be/{TRAILER_ID}" {NEW_TAB} data-video="{TRAILER_ID}">{icon("YouTube")}{escape(ui["trailer"])}</a></p>
 <div class="soon"><p>{escape(ui["soon"])}</p><ul>{soon}</ul></div>
 </div>
 </section>

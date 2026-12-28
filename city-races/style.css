@@ -64,8 +64,8 @@ ul { list-style: none; }
 .button { display: flex; align-items: center; gap: 0.65rem; min-height: 3.4rem; padding: 0.5rem 1.35rem; background: var(--white); color: var(--ink); font-size: 1.5rem; line-height: 1.1; text-decoration: none; transition: background 0.15s; }
 .button:first-child { background: var(--amber); }
 .button:hover { background: #ffd36b; }
+.badge img { width: auto; height: 3.4rem; }
 .button svg { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
-.narrow { display: none; }
 .soon { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; margin-top: 1.4rem; font-size: 1.35rem; }
 .soon ul { display: flex; gap: 1.2rem; }
 .soon li { display: flex; align-items: center; gap: 0.45rem; }
@@ -133,8 +133,6 @@ html:not(.js) .scene:not(:first-child) { display: none; }
   .hero h1 img { width: min(82%, 21rem); }
   .hero .pitch { margin-top: 1rem; }
   .hero .links { margin-top: 1.2rem; }
-  .wide { display: none; }
-  .narrow { display: inline; }
   .button { padding-inline: 1.1rem; font-size: 1.4rem; }
   /* Room for the longest one-word plate, "STADTRUNDFAHRT". */
   #taxi h2, #cruise h2 { font-size: min(0.9rem + 3vw, 5.9vw); }
@@ -151,6 +149,7 @@ html:not(.js) .scene:not(:first-child) { display: none; }
   .pitch { font-size: 1.4rem; }
   .links { margin-top: 1.1rem; }
   .button { min-height: 3rem; }
+  .badge img { height: 3rem; }
   .soon { margin-top: 0.9rem; }
 }
 
@@ -171,12 +170,12 @@ html:not(.js) .scene:not(:first-child) { display: none; }
   .hero { min-height: 100svh; padding-top: calc(var(--bar) + 0.6rem); padding-bottom: 1rem; }
   .hero h1 img { height: 5rem; }
   .hero .content { width: min(100%, 27rem); }
-  .strips span, .wide { display: none; }
-  .narrow { display: inline; }
+  .strips span { display: none; }
   .arrow { display: none; }
   .game { padding-top: calc(var(--bar) + 0.6rem); padding-bottom: 1.5rem; }
   .game h2 { margin-bottom: 0.8rem; font-size: 1.8rem; }
   .button { min-height: 2.75rem; font-size: 1.3rem; }
+  .badge img { height: 2.75rem; }
 }
 
 @media (max-width: 22.5rem) {

@@ -10,7 +10,6 @@ PLAY = "https://play.google.com/store/apps/"
 CITY_RACES_PLAY = PLAY + "details?id=com.histeriagamedev.cityraces"
 FAT_HERO_PLAY = PLAY + "details?id=com.HisteriaGameDev.FatHeroAdventuresNew"
 STUDIO_PLAY = PLAY + "dev?id=5499774387165369535"
-FAT_HERO_TRAILER = "https://youtu.be/9-Q7YAG13_A"
 GENERATOR_URL = "https://github.com/santiandrade/Unity-CityGenerator"
 YOUTUBE_URL = "https://www.youtube.com/@histeriagamedev3064"
 DISCORD_URL = "https://discord.gg/4UFcGnGVuq"
@@ -25,7 +24,6 @@ TEXTS = {
         city_races="Arcade driving mini-games in toy-like cities.",
         generator="The Unity tool that builds the cities of City Races. It is open source.",
         fat_hero="A platformer where you turn into your own enemies.",
-        trailer="Trailer",
         soon="Coming soon",
         pause="Pause the videos",
         play="Play the videos",
@@ -40,7 +38,6 @@ TEXTS = {
         city_races="Minijuegos arcade de conducción en ciudades de juguete.",
         generator="La herramienta de Unity que construye las ciudades de City Races. Es de código abierto.",
         fat_hero="Un juego de plataformas en el que te transformas en tus propios enemigos.",
-        trailer="Tráiler",
         soon="Próximamente",
         pause="Pausar los vídeos",
         play="Reproducir los vídeos",
@@ -55,7 +52,6 @@ TEXTS = {
         city_races="Des mini-jeux de conduite arcade dans des villes miniatures.",
         generator="L'outil Unity qui construit les villes de City Races. Il est open source.",
         fat_hero="Un jeu de plateformes où vous vous transformez en vos propres ennemis.",
-        trailer="Bande-annonce",
         soon="Bientôt",
         pause="Mettre les vidéos en pause",
         play="Lire les vidéos",
@@ -70,7 +66,6 @@ TEXTS = {
         city_races="Arcade-Fahrspiele in Spielzeugstädten.",
         generator="Das Unity-Werkzeug, das die Städte von City Races baut. Es ist Open Source.",
         fat_hero="Ein Jump ’n’ Run, in dem du dich in deine eigenen Gegner verwandelst.",
-        trailer="Trailer",
         soon="Demnächst",
         pause="Videos anhalten",
         play="Videos abspielen",
@@ -85,7 +80,6 @@ TEXTS = {
         city_races="Minigiochi arcade di guida in città giocattolo.",
         generator="Lo strumento per Unity che costruisce le città di City Races. È open source.",
         fat_hero="Un platform in cui ti trasformi nei tuoi stessi nemici.",
-        trailer="Trailer",
         soon="Prossimamente",
         pause="Metti in pausa i video",
         play="Riproduci i video",
@@ -116,6 +110,13 @@ def icon(name):
 
 def button(url, label, icon_name=None, target=NEW_TAB):
     return f'<a class="button" href="{url}" {target}>{icon(icon_name) if icon_name else ""}{label}</a>'
+
+
+def google_play(root, lang, url):
+    """Google's official badge in each language, which its guidelines do not let recolour or redraw."""
+    file = f"google-play-{lang}." + ("svg" if lang == "en" else "webp")
+    return (f'<a class="badge" href="{url}" {NEW_TAB}><img src="{root}assets/{file}" '
+            f'width="239" height="71" alt="Google Play"></a>')
 
 
 def social(url, name):
@@ -194,7 +195,7 @@ def build(lang):
 <h2><img src="{root}assets/cityraces-logo.webp" width="800" height="322" alt="City Races"></h2>
 <p class="year">2027</p>
 <p class="pitch">{t["city_races"]}</p>
-<p class="links">{button(f"{CITY_RACES_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(city_races_site, "+INFO", target=SAME_TAB)}</p>
+<p class="links">{google_play(root, lang, f"{CITY_RACES_PLAY}&amp;hl={lang}")}{button(city_races_site, "+INFO", target=SAME_TAB)}</p>
 <div class="soon"><p>{t["soon"]}</p><ul>{soon}</ul></div>
 </div>
 </section>
@@ -211,7 +212,7 @@ def build(lang):
 <h2><img src="{root}assets/fathero-logo.webp" width="820" height="135" alt="Fat Hero Adventures"></h2>
 <p class="year">2016</p>
 <p class="pitch">{t["fat_hero"]}</p>
-<p class="links">{button(f"{FAT_HERO_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(FAT_HERO_TRAILER, t["trailer"])}</p>
+<p class="links">{google_play(root, lang, f"{FAT_HERO_PLAY}&amp;hl={lang}")}</p>
 </div>
 </section>
 </main>
