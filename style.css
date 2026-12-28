@@ -45,15 +45,17 @@ ul { list-style: none; }
 .hero h1 { width: min(86vw, 56svh, 44rem); }
 .hero h1 img { width: 100%; image-rendering: pixelated; }
 .tagline { margin-top: 0.8em; padding: 0 1.25rem; font: 400 min(3.3svh, 4vw, 2.6rem)/1.15 "Bungee", "Arial Black", sans-serif; text-align: center; text-wrap: balance; }
-.arrow { position: absolute; left: 50%; bottom: 1.75rem; width: 4rem; margin-left: -2rem; padding: 1rem; }
+/* A single pair, fixed: the way back under the bar, where it fits over the titles, and the way on at the bottom. */
+.arrow { position: fixed; z-index: 1; left: 50%; width: 4rem; margin-left: -2rem; padding: 1rem; transition: opacity 0.25s; }
+.down { bottom: 1.75rem; }
+.up { top: calc(var(--bar) + 0.1rem); padding-block: 0.4rem; }
+.moving .arrow { opacity: 0; transition-duration: 0.1s; }
+.arrow.covered { opacity: 0; pointer-events: none; }
 .arrow svg { width: 100%; fill: var(--white); filter: drop-shadow(0 3px 0 rgb(10 16 32 / 0.55)); }
 
 /* Each game opens the screen with its logo at the top left, where the arrows take to. */
 .game { position: relative; min-height: 118svh; padding: calc(var(--bar) + clamp(2.5rem, 5svh, 3.5rem)) var(--gutter) 6rem; }
 .game:last-child { min-height: 100svh; }
-.game .arrow { bottom: auto; top: calc(100svh - 5.5rem); }
-/* The way back, right under the bar: it fits between the bar and the title. */
-.game .up { top: calc(var(--bar) + 0.1rem); padding-block: 0.4rem; }
 .content { width: min(100%, 35rem); }
 .game h2 img { width: min(100%, 23rem); }
 #city-generator h2 img { width: min(100%, 25rem); }
@@ -114,7 +116,7 @@ html:not(.js) #fat-hero { background-image: linear-gradient(to right, rgb(10 16 
 }
 
 @media (max-width: 50rem) and (max-height: 38rem) {
-  .game .arrow { display: none; }
+  .arrow:not(.first) { display: none; }
 }
 
 @media (max-height: 32rem) {
@@ -123,8 +125,8 @@ html:not(.js) #fat-hero { background-image: linear-gradient(to right, rgb(10 16 
   .scene:not(:first-child) video, .scene:not(:first-child) img { height: 100%; }
   .hero { min-height: 0; padding-top: 2.75rem; }
   .hero h1 { width: 52svh; }
-  .hero .arrow { bottom: 0.25rem; }
-  .game .arrow { display: none; }
+  .down { bottom: 0.25rem; }
+  .arrow:not(.first) { display: none; }
   .game { padding-top: calc(var(--bar) + 0.6rem); padding-bottom: 1.5rem; }
   .game h2 img, #city-generator h2 img { height: 4.25rem; }
   #fat-hero h2 img { height: 3.25rem; }

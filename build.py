@@ -27,7 +27,6 @@ TEXTS = {
         fat_hero="A platformer where you turn into your own enemies.",
         trailer="Trailer",
         soon="Coming soon",
-        games="See the games",
         pause="Pause the videos",
         play="Play the videos",
         marks="Google Play is a trademark of Google LLC.",
@@ -43,7 +42,6 @@ TEXTS = {
         fat_hero="Un juego de plataformas en el que te transformas en tus propios enemigos.",
         trailer="Tráiler",
         soon="Próximamente",
-        games="Ver los juegos",
         pause="Pausar los vídeos",
         play="Reproducir los vídeos",
         marks="Google Play es una marca de Google LLC.",
@@ -59,7 +57,6 @@ TEXTS = {
         fat_hero="Un jeu de plateformes où vous vous transformez en vos propres ennemis.",
         trailer="Bande-annonce",
         soon="Bientôt",
-        games="Voir les jeux",
         pause="Mettre les vidéos en pause",
         play="Lire les vidéos",
         marks="Google Play est une marque de Google LLC.",
@@ -75,7 +72,6 @@ TEXTS = {
         fat_hero="Ein Jump ’n’ Run, in dem du dich in deine eigenen Gegner verwandelst.",
         trailer="Trailer",
         soon="Demnächst",
-        games="Zu den Spielen",
         pause="Videos anhalten",
         play="Videos abspielen",
         marks="Google Play ist eine Marke von Google LLC.",
@@ -91,7 +87,6 @@ TEXTS = {
         fat_hero="Un platform in cui ti trasformi nei tuoi stessi nemici.",
         trailer="Trailer",
         soon="Prossimamente",
-        games="Vedi i giochi",
         pause="Metti in pausa i video",
         play="Riproduci i video",
         marks="Google Play è un marchio di Google LLC.",
@@ -125,16 +120,6 @@ def button(url, label, icon_name=None, target=NEW_TAB):
 
 def social(url, name):
     return f'<a href="{url}" {NEW_TAB} aria-label="{name}" title="{name}">{icon(name)}</a>'
-
-
-def down(target, label):
-    """The arrow that takes to the next scene."""
-    return f'<a class="arrow" href="#{target}" aria-label="{label}">{ARROW}</a>'
-
-
-def up(target, label):
-    """The arrow that takes to the previous scene."""
-    return f'<a class="arrow up" href="#{target}" aria-label="{label}">{ARROW_UP}</a>'
 
 
 def versioned(name):
@@ -200,12 +185,11 @@ def build(lang):
 <nav aria-label="{t["languages"]}">{languages}</nav>
 </header>
 <main>
-<section class="hero" id="top">
+<section class="hero" id="top" data-name="Histeria Gamedev">
 <h1><img src="{root}assets/logo.png" width="1200" height="440" alt="Histeria Gamedev"></h1>
 <p class="tagline">{t["tagline"]}</p>
-{down("city-races", t["games"])}
 </section>
-<section class="game" id="city-races">
+<section class="game" id="city-races" data-name="City Races">
 <div class="content">
 <h2><img src="{root}assets/cityraces-logo.webp" width="800" height="322" alt="City Races"></h2>
 <p class="year">2027</p>
@@ -213,27 +197,22 @@ def build(lang):
 <p class="links">{button(f"{CITY_RACES_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(city_races_site, "+INFO", target=SAME_TAB)}</p>
 <div class="soon"><p>{t["soon"]}</p><ul>{soon}</ul></div>
 </div>
-{up("top", "Histeria Gamedev")}
-{down("city-generator", "City Generator")}
 </section>
-<section class="game" id="city-generator">
+<section class="game" id="city-generator" data-name="City Generator">
 <div class="content">
 <h2><img class="glow" src="{root}assets/city-generator-logo.webp" width="900" height="307" alt="City Generator"></h2>
 <p class="year">2026</p>
 <p class="pitch">{t["generator"]}</p>
 <p class="links">{button(GENERATOR_URL, "GitHub", "GitHub")}</p>
 </div>
-{up("city-races", "City Races")}
-{down("fat-hero", "Fat Hero Adventures")}
 </section>
-<section class="game" id="fat-hero">
+<section class="game" id="fat-hero" data-name="Fat Hero Adventures">
 <div class="content">
 <h2><img src="{root}assets/fathero-logo.webp" width="820" height="135" alt="Fat Hero Adventures"></h2>
 <p class="year">2016</p>
 <p class="pitch">{t["fat_hero"]}</p>
 <p class="links">{button(f"{FAT_HERO_PLAY}&amp;hl={lang}", "Google Play", "Google Play")}{button(FAT_HERO_TRAILER, t["trailer"])}</p>
 </div>
-{up("city-generator", "City Generator")}
 </section>
 </main>
 <footer>
@@ -244,6 +223,8 @@ def build(lang):
 </nav>
 <small>© 2026 Histeria Gamedev. {t["marks"]}</small>
 </footer>
+<a class="arrow up" href="#top" hidden>{ARROW_UP}</a>
+<a class="arrow down" href="#city-races" hidden>{ARROW}</a>
 <button class="motion" type="button" data-pause="{t["pause"]}" data-play="{t["play"]}" aria-label="{t["pause"]}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="when-playing" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="when-paused" d="M7 4l13 8-13 8z"/></svg></button>
 <script src="{root}{versioned("scroll.js")}" defer></script>
 </body>
