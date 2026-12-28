@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 BASE_URL = "https://histeriagamedev.com/"
-CITY_RACES_URL = "https://santiandrade.github.io/city-races/"
+CITY_RACES_URL = "https://histeriagamedev.com/city-races/"
 PLAY = "https://play.google.com/store/apps/"
 CITY_RACES_PLAY = PLAY + "details?id=com.histeriagamedev.cityraces"
 FAT_HERO_PLAY = PLAY + "details?id=com.HisteriaGameDev.FatHeroAdventuresNew"
